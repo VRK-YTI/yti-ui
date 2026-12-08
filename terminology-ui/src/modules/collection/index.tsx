@@ -59,7 +59,7 @@ export default function Collection({
     }
   );
   const { data: collection, error: collectionError } = useGetCollectionQuery(
-    { terminologyId, collectionId },
+    { terminologyId, collectionId, sortLang: i18n.language },
     {
       skip: router.isFallback,
     }
@@ -200,18 +200,15 @@ export default function Collection({
               <List>
                 {collection?.members?.map((concept) => (
                   <li key={concept.identifier}>
-                    <Link
+                    <SuomiLink
                       href={`/terminology/${terminology?.prefix}/concept/${concept.identifier}`}
-                      passHref
-                      legacyBehavior
+                      asProp={Link}
                     >
-                      <SuomiLink href="">
-                        {getLanguageVersion({
-                          data: concept.label,
-                          lang: i18n.language,
-                        })}
-                      </SuomiLink>
-                    </Link>
+                      {getLanguageVersion({
+                        data: concept.label,
+                        lang: i18n.language,
+                      })}
+                    </SuomiLink>
                   </li>
                 ))}
               </List>

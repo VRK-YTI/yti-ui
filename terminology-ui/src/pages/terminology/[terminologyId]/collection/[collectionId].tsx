@@ -76,12 +76,13 @@ export const getServerSideProps = createCommonGetServerSideProps(
       throw new Error('Invalid parameters for page');
     }
 
-    const sortLang = Array.isArray(query.lang)
-      ? query.lang[0]
-      : query.lang ?? '';
+    const sortLang =
+      (Array.isArray(query.lang) ? query.lang[0] : query.lang) || locale;
 
     store.dispatch(getTerminology.initiate({ id: terminologyId }));
-    store.dispatch(getCollection.initiate({ terminologyId, collectionId }));
+    store.dispatch(
+      getCollection.initiate({ terminologyId, collectionId, sortLang: locale })
+    );
     store.dispatch(getCollections.initiate({ terminologyId, sortLang }));
 
     await Promise.all(store.dispatch(getVocabularyRunningQueriesThunk()));
