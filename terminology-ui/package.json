@@ -13,8 +13,8 @@
     "test:watch": "TZ=UTC jest --watch",
     "test:ci": "TZ=UTC jest --ci --runInBand --coverage",
     "test:ci:no-coverage": "TZ=UTC jest --ci --runInBand",
-    "i18n": "i18next 'src/**/*.{ts,tsx}' '../common-ui/**/*.{ts,tsx}' '!../**/node_modules/**'",
-    "i18n:ci": "i18next 'src/**/*.{ts,tsx}' --fail-on-warnings --fail-on-update",
+    "i18n": "i18next-cli extract",
+    "i18n:ci": "i18next-cli extract --ci",
     "lint-staged": "lint-staged"
   },
   "dependencies": {
@@ -66,7 +66,7 @@
     "eslint-plugin-jest": "^29.15.2",
     "eslint-plugin-jest-dom": "^5.5.0",
     "eslint-plugin-testing-library": "^7.15.4",
-    "i18next-parser": "8.8.0",
+    "i18next-cli": "^1.97.0",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
