@@ -38,4 +38,11 @@ export default defineConfig([
       'jest/no-disabled-tests': 0,
     },
   },
+  {
+    // Don't flag require statements in config files
+    files: ['*.config.js'],
+    rules: {
+      '@typescript-eslint/no-var-requires': 0,
+    },
+  },
 ]);
