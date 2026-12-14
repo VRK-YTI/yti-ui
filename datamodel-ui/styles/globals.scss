@@ -1,4 +1,4 @@
-@import '~suomifi-design-tokens/dist/tokens';
+@use 'suomifi-design-tokens/dist/tokens' as *;
 @import url('https://designsystem.suomi.fi/fonts/source-sans-3.css');
 
 html,
