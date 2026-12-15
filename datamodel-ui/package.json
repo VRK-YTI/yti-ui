@@ -39,7 +39,8 @@
     "swr": "^2.2.4",
     "uuid": "^9.0.0",
     "validator": "^13.9.0",
-    "yti-common-ui": "file:../common-ui/components"
+    "yti-common-ui": "file:../common-ui/components",
+    "tslib": "^2.8.1"
   },
   "devDependencies": {
     "@testing-library/dom": "^9.3.3",
